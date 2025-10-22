@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Generation SDA Church Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-church"></i>
+                    <div class="logo-text">
+                        <h1>New Generation SDA Church</h1>
+                        <span>Member Management Portal</span>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-section="dashboard"><i class="fas fa-home"></i>
+                                Dashboard</a></li>
+                        <li><a href="#" class="nav-link" data-section="members"><i class="fas fa-users"></i> Members</a>
+                        </li>
+                        <li><a href="#" class="nav-link" data-section="add-member"><i class="fas fa-user-plus"></i> Add
+                                Member</a></li>
+                        <li><a href="#" class="nav-link" data-section="announcements"><i class="fas fa-bullhorn"></i>
+                                Announcements</a></li>
+                        <li><a href="#" class="nav-link" data-section="about"><i class="fas fa-info-circle"></i>
+                                About</a></li>
+                        <li><a href="#" class="nav-link" data-section="contact"><i class="fas fa-envelope"></i>
+                                Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="section-title">
+                <i class="fas fa-tachometer-alt"></i>
+                <h2>Church Dashboard</h2>
+            </div>
+
+            <div class="dashboard">
+                <div class="stat-card">
+                    <div class="stat-icon members">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-members">0</h3>
+                        <p>Total Members</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon male">
+                        <i class="fas fa-male"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-males">0</h3>
+                        <p>Male Members</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon female">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-females">0</h3>
+                        <p>Female Members</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon married">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-married">0</h3>
+                        <p>Married Members</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-row">
+                <div class="content-col">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-bullhorn"></i> Recent Announcements</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="announcement-list">
+                                <div class="announcement-item">
+                                    <div class="announcement-title">Weekly Prayer Meeting</div>
+                                    <div class="announcement-date">Posted on: October 15, 2023</div>
+                                    <div class="announcement-content">Join us every Wednesday at 7 PM for our weekly
+                                        prayer meeting. All are welcome!</div>
+                                </div>
+                                <div class="announcement-item">
+                                    <div class="announcement-title">Church Picnic</div>
+                                    <div class="announcement-date">Posted on: October 10, 2023</div>
+                                    <div class="announcement-content">Annual church picnic will be held on October 28th
+                                        at Riverside Park. Food and games for all ages!</div>
+                                </div>
+                                <div class="announcement-item">
+                                    <div class="announcement-title">Bible Study Series</div>
+                                    <div class="announcement-date">Posted on: October 5, 2023</div>
+                                    <div class="announcement-content">New Bible study series on the Book of Revelation
+                                        starts next Sabbath with Pastor Johnson.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-col">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-church"></i> About Our Church</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>Welcome to New Generation Seventh-day Adventist Church, a community of believers
+                                dedicated to spreading the gospel and serving our community.</p>
+                            <h4>Our Mission</h4>
+                            <p>To proclaim the everlasting gospel in the context of the three angels' messages of
+                                Revelation 14:6-12.</p>
+                            <h4>Our Vision</h4>
+                            <p>To be a vibrant, Spirit-filled community that reflects God's love and prepares people for
+                                Christ's soon return.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Members Section -->
+        <section id="members" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-users"></i>
+                <h2>Church Members</h2>
+            </div>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" class="form-control"
+                        placeholder="Search members by name or position...">
+                </div>
+                <select id="position-filter" class="form-control filter-select">
+                    <option value="">All Positions</option>
+                    <option value="Pastor">Pastor</option>
+                    <option value="Elder">Elder</option>
+                    <option value="Deacon">Deacon</option>
+                    <option value="Deaconess">Deaconess</option>
+                    <option value="Member">Member</option>
+                </select>
+                <select id="gender-filter" class="form-control filter-select">
+                    <option value="">All Genders</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+
+            <div id="loading" class="text-center mb-4">Loading members...</div>
+            <div id="error-message" class="error-message hidden"></div>
+
+            <div class="members-grid" id="membersGrid"></div>
+        </section>
+
+        <!-- Add Member Section -->
+        <section id="add-member" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-user-plus"></i>
+                <h2 id="form-title">Add New Member</h2>
+            </div>
+
+            <form id="memberForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="first_name">First Name *</label>
+                        <input type="text" id="first_name" class="form-control" placeholder="First Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="last_name">Last Name *</label>
+                        <input type="text" id="last_name" class="form-control" placeholder="Last Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" class="form-control" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="Phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" class="form-control" placeholder="Address">
+                    </div>
+                    <div class="form-group">
+                        <label for="date_of_birth">Date of Birth</label>
+                        <input type="date" id="date_of_birth" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="occupation">Occupation</label>
+                        <input type="text" id="occupation" class="form-control" placeholder="Occupation">
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" class="form-control">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="marital_status">Marital Status</label>
+                        <select id="marital_status" class="form-control">
+                            <option value="">Marital Status</option>
+                            <option value="Single">Single</option>
+                            <option value="Married">Married</option>
+                            <option value="Divorced">Divorced</option>
+                            <option value="Widowed">Widowed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="position">Position in Church</label>
+                        <input type="text" id="position" class="form-control" placeholder="Position in Church">
+                    </div>
+                    <div class="form-group">
+                        <label for="image_url">Profile Image Filename</label>
+                        <input type="text" id="image_url" class="form-control" placeholder="cephas.jpg">
+                        <small class="form-text">Enter just the filename (e.g., cephas.jpg). Images should be in
+                            assets/images/ folder.</small>
+                    </div>
+                </div>
+
+                <div class="image-preview" id="image-preview">
+                    <h4>Image Preview</h4>
+                    <div id="preview-container">
+                        <img id="preview-img" src="" alt="Preview">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submit-btn" class="btn btn-primary">
+                        <i class="fas fa-plus-circle"></i> Add Member
+                    </button>
+                    <button type="button" id="cancel-btn" class="btn btn-secondary hidden">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Announcements Section -->
+        <section id="announcements" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-bullhorn"></i>
+                <h2>Church Announcements</h2>
+            </div>
+
+            <div class="content-row">
+                <div class="content-col">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-calendar-alt"></i> Upcoming Events</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="event-list">
+                                <div class="event-item">
+                                    <div class="event-date">
+                                        <span class="day">28</span>
+                                        <span class="month">OCT</span>
+                                    </div>
+                                    <div class="event-details">
+                                        <h4>Church Picnic</h4>
+                                        <p>Annual church picnic at Riverside Park. Food and games for all ages!</p>
+                                        <span class="event-time">10:00 AM - 4:00 PM</span>
+                                    </div>
+                                </div>
+                                <div class="event-item">
+                                    <div class="event-date">
+                                        <span class="day">05</span>
+                                        <span class="month">NOV</span>
+                                    </div>
+                                    <div class="event-details">
+                                        <h4>Bible Study Series</h4>
+                                        <p>New series on the Book of Revelation with Pastor Johnson.</p>
+                                        <span class="event-time">Sabbath School, 9:30 AM</span>
+                                    </div>
+                                </div>
+                                <div class="event-item">
+                                    <div class="event-date">
+                                        <span class="day">12</span>
+                                        <span class="month">NOV</span>
+                                    </div>
+                                    <div class="event-details">
+                                        <h4>Community Outreach</h4>
+                                        <p>Join us as we serve meals at the local homeless shelter.</p>
+                                        <span class="event-time">2:00 PM - 6:00 PM</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-col">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-clock"></i> Weekly Schedule</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="schedule">
+                                <div class="schedule-item">
+                                    <span class="day">Sabbath</span>
+                                    <span class="time">9:30 AM - 12:30 PM</span>
+                                    <span class="activity">Divine Service</span>
+                                </div>
+                                <div class="schedule-item">
+                                    <span class="day">Wednesday</span>
+                                    <span class="time">7:00 PM - 8:00 PM</span>
+                                    <span class="activity">Prayer Meeting</span>
+                                </div>
+                                <div class="schedule-item">
+                                    <span class="day">Friday</span>
+                                    <span class="time">7:00 PM - 8:30 PM</span>
+                                    <span class="activity">Vespers</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-info-circle"></i>
+                <h2>About Our Church</h2>
+            </div>
+
+            <div class="about-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-history"></i> Our History</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>New Generation Seventh-day Adventist Church was established in 1995 with a vision to reach
+                            the younger generation with the everlasting gospel. Over the years, we have grown into a
+                            vibrant, multi-generational community of believers.</p>
+                        <p>Our church is committed to creating an environment where people of all ages can grow in their
+                            relationship with Jesus Christ and serve their community.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-cross"></i> Our Beliefs</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>As Seventh-day Adventists, we believe in the Bible as the inspired Word of God and accept
+                            Jesus Christ as our personal Savior. Our beliefs are centered on Christ and His soon return.
+                        </p>
+                        <ul class="beliefs-list">
+                            <li>The Holy Scriptures</li>
+                            <li>The Trinity</li>
+                            <li>Salvation through Christ alone</li>
+                            <li>The Seventh-day Sabbath</li>
+                            <li>The Second Coming of Christ</li>
+                            <li>The State of the Dead</li>
+                            <li>The Heavenly Sanctuary</li>
+                            <li>The Gift of Prophecy</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-hands-helping"></i> Our Ministries</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="ministries-grid">
+                            <div class="ministry">
+                                <i class="fas fa-child"></i>
+                                <h4>Children's Ministry</h4>
+                                <p>Engaging programs for children to learn about Jesus</p>
+                            </div>
+                            <div class="ministry">
+                                <i class="fas fa-users"></i>
+                                <h4>Small Groups</h4>
+                                <p>Connect with others in smaller community settings</p>
+                            </div>
+                            <div class="ministry">
+                                <i class="fas fa-music"></i>
+                                <h4>Worship & Music</h4>
+                                <p>Praising God through various forms of worship</p>
+                            </div>
+                            <div class="ministry">
+                                <i class="fas fa-hands-helping"></i>
+                                <h4>Community Service</h4>
+                                <p>Serving our local community with love and compassion</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-envelope"></i>
+                <h2>Contact Us</h2>
+            </div>
+
+            <div class="contact-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-map-marker-alt"></i> Get In Touch</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <h4>Address</h4>
+                                    <p>123 Faith Avenue, Hope City, HC 12345</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <h4>Phone</h4>
+                                    <p>(555) 123-4567</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>info@newgenerationsda.org</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <h4>Service Times</h4>
+                                    <p>Sabbath School: 9:30 AM</p>
+                                    <p>Divine Service: 11:00 AM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-paper-plane"></i> Send Us a Message</h3>
+                    </div>
+                    <div class="card-body">
+                        <form class="contact-form">
+                            <div class="form-group">
+                                <label for="contact-name">Your Name</label>
+                                <input type="text" id="contact-name" class="form-control" placeholder="Your Name">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Your Email</label>
+                                <input type="email" id="contact-email" class="form-control" placeholder="Your Email">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-subject">Subject</label>
+                                <input type="text" id="contact-subject" class="form-control" placeholder="Subject">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-message">Message</label>
+                                <textarea id="contact-message" class="form-control" placeholder="Your Message"
+                                    rows="5"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Member Detail Modal -->
+    <div id="memberModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Member Details</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Member details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>New Generation SDA Church</h3>
+                    <p>Proclaiming the everlasting gospel in preparation for Christ's soon return.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-section="dashboard"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#" data-section="members"><i class="fas fa-chevron-right"></i> Members</a></li>
+                        <li><a href="#" data-section="about"><i class="fas fa-chevron-right"></i> About</a></li>
+                        <li><a href="#" data-section="contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Sermons</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Bible Studies</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Events Calendar</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Ministries</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Faith Avenue, Hope City</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@newgenerationsda.org</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 New Generation Seventh-day Adventist Church. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

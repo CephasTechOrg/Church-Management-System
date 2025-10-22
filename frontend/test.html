@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Image Test</title>
+</head>
+
+<body>
+    <h1>Testing Image Access</h1>
+
+    <h2>Test 1: Direct path</h2>
+    <img src="assets/images/cephas.jpg" alt="Test 1" style="width: 200px; border: 2px solid red;">
+
+    <h2>Test 2: With onerror fallback</h2>
+    <img src="assets/images/cephas.jpg" alt="Test 2" onerror="this.src='assets/images/default-avatar.jpg'"
+        style="width: 200px; border: 2px solid blue;">
+
+    <h2>Test 3: Default avatar</h2>
+    <img src="assets/images/default-avatar.jpg" alt="Test 3" style="width: 200px; border: 2px solid green;">
+
+    <script>
+        console.log('Testing images...');
+    </script>
+</body>
+
+</html>
